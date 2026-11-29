@@ -1,63 +1,35 @@
 ---
 name: prompt-architect
-description: Design new image prompts and genimage recipes from a method, not from copied text. Use when asked to invent a poster/scene/style recipe, to analyse an example prompt, or to turn an idea into a reusable `recipes.json` entry.
+description: Complete method to understand, rebuild and invent image prompts (posters, portraits, miniatures, products, flat graphics, scenes, food) for genimage/FLUX. Use when asked to analyse an example prompt, to create a new visual concept or style from the same principles, to improve a weak image, or to teach a prompt structure. It teaches how prompts work; it ships no ready-made prompt.
 ---
 
 # prompt-architect
 
-A strong image prompt is a short specification built from a few layers and ONE visual device. Learn the device, then rebuild it with a new subject. Never copy a source prompt, its text, its logos or its named characters.
+Goal: understand HOW an image prompt produces its effect, then build new ones on the same principles. Never copy a source prompt, its text, logos or named characters. Output of this skill = a prompt written for the user's subject, not a stock template.
 
-## 1. Anatomy (the layers, always in this order)
+## Workflow
 
-1. **Subject + pose**: who or what, doing what, how large in the frame.
-2. **Device**: the one idea that makes the image work (see section 2).
-3. **Setting**: place and 3-5 listed elements (an inventory beats "a rich world").
-4. **Material / medium**: name the physical thing (cardstock with cut edges, screen-print grain, chalk on blackboard, cel shading).
-5. **Palette**: 3-4 named colors, or one dominant color glow plus a neutral. Never "colorful".
-6. **Light**: one source, named (rim light, golden backlight, volumetric rays, soft daylight).
-7. **Framing + hierarchy**: angle, crop, which element is largest and sharpest, where the empty space is.
-8. **Mood**: 2-3 words, last.
+1. **Frame** the request: subject, destination (feed, poster, cover, product page), ratio, constraints (text? likeness?). Missing a subject? Ask one question.
+2. **Analyse** (only if an example is given): fill the worksheet in `references/diagnose.md` part A. Output: the *device* in one line, the layers used, what is fixed and what varies.
+3. **Choose the genre method** in `references/genres.md` (checklist per kind of image) and **one device** (two at most) in `references/devices.md`.
+4. **Write** with the 8 layers of `references/anatomy.md`: fluent English, 40-70 words, one idea per clause, ordered, concrete, no negations.
+5. **Render 2 tests** with 2 very different subjects (`genimage "..." --ratio R -o /abs/path.jpg`). A prompt that works for only one subject has not captured the device.
+6. **Diagnose** with `references/diagnose.md` part B (symptom -> cause -> fix). Change ONE thing per round, 2-3 rounds max.
+7. **Deliver** the final prompt, the device named, the limits seen. Offer variations (other palette, ratio, material).
 
-Source prompts come as numbered sections (identity, concept, setting, art direction, composition, restrictions). Keep that discipline but write it as 1-2 fluent sentences of 40-70 words for FLUX. Turn each restriction into an affirmation ("flat color blocking", not "no gradients").
+Principle behind everything: a model renders what is *specified and visible*. Vague words ("beautiful", "colorful", "epic") are averaged away; named materials, named colors, named light, stated sizes and positions survive.
 
-## 2. Devices (the reusable skills)
+## Done =
 
-| Device | Mechanism | Slots to vary | Seen in |
-|---|---|---|---|
-| Double scale | same subject twice: giant, dim, behind + small, sharp, in front | subject, dominant color | (exemple local) |
-| Emanation | energy leaves the body and becomes a giant creature; hero sharper than the creature | creature, element, world | (exemple local) |
-| Dissolution | one material turns into another at an edge (cloak into smoke) | material A, material B | (exemple local) |
-| Named material | the medium is described physically, with its shadows and edges | material, palette | (exemple local) |
-| Closed palette + void | 4 flat colors on off-white, large empty area | 4 colors, subject | (exemple local) |
-| One accent on white | neutral background, one saturated accent as splashes, diagonal | accent color, subject | `accent-on-white` |
-| Support as canvas | the image sits on a real object (palm, blackboard) that frames it | support, doodle theme | (exemple local) |
-| Dissolution (variant) | body turns into a flock of small units (petals, birds, sand) toward one edge | unit, sky palette | `petal-dissolve` |
-| Inventory + low angle | extreme low angle, 5 listed set elements, 4-5 named neon colors | elements, colors | game-poster idea (no recipe, brand) |
-| Hero + variants | one central subject, N variants around it, size ranks them | N, variant list | movie-poster idea (FLUX weak at 6 faces) |
-| Frame in frame | a glowing rectangle or border around the subject | frame color | (exemple local) |
+- Device named in one line; each layer present or consciously skipped.
+- No negation, no brand, no character name, no long text.
+- 2 renders with different subjects seen; gaps and limits written down.
+- If a reusable pattern emerged, note it in `references/devices.md` (method), not as a ready prompt.
 
-Devices combine (double scale + frame in frame). Prefer one device per image; two at most.
+## Files
 
-## 3. Build a new recipe (loop)
-
-1. **Decompose** the example: list which layer each phrase serves. Name its device in one line.
-2. **Abstract**: replace every specific (character, brand, place) with a slot. Only `{subject}` stays a variable in `recipes.json`; everything else is fixed text.
-3. **Rebuild in another domain** (different subject, palette and material than the example). If it only works with the original subject, the device was not understood.
-4. **Write** the template in layer order, 40-70 words, `{subject}` once, ratio chosen for the destination (3:4 poster, 1:1 cover, 16:9 banner).
-5. **Test** 2 renders with 2 very different subjects: `genimage --ratio R "<template filled>"`. Judge: is the device visible? does the hierarchy hold? Is any text unreadable?
-6. **Fix the largest gap** (one change at a time, 2-3 rounds), then add the entry to `recipes.json`: `id` (kebab-case), `title.fr`, `title.en`, `ratio`, `template`.
-7. **Record** limits found (text, faces, counts) in the README or the topic memory.
-
-## 4. Known limits (FLUX, text only)
-
-- Faces: no identity from a photo. Say "a character like...", never promise likeness.
-- Text: one short word max; long titles and kanji come out as gibberish. Leave space and add text afterwards.
-- Counts above 3-4 (variants, faces, fingers) drift. Hide hands unless asked.
-- An object (sneaker, bottle) renders small and lost: state its scale in the template ("shown large, dominating two thirds of the frame"). Learned on `accent-on-white`.
-- A listed small object may vanish (figurine); make it the subject or drop it.
-
-## 5. Done =
-
-- Device named, one-line. Template has all layers, no negations, no brand or character name.
-- 2 renders seen with different subjects, gaps noted.
-- JSON valid, ids unique, `genimage --recipes` lists it.
+- `references/anatomy.md`: the 8 layers, how to write each, vocabulary banks.
+- `references/devices.md`: the visual devices (mechanism, why it works, how to transfer, failure modes).
+- `references/genres.md`: method and checklist per kind of image.
+- `references/diagnose.md`: worksheet to dissect a prompt + symptom/fix table.
+- `references/worked-examples.md`: two full applications of the method (analysis -> rebuild -> test -> fix).
