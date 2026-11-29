@@ -367,5 +367,23 @@
   },
   "ratio": "1:1",
   "template": "miniature pastry inspired by {subject}, tiny perfect details, pastel colors, studio macro photo"
+ },
+ {
+  "id": "accent-on-white",
+  "title": {
+   "fr": "Affiche blanche à accent unique",
+   "en": "One-accent white poster"
+  },
+  "ratio": "3:4",
+  "template": "bold editorial poster of {subject} shown large and dominating two thirds of the frame on a clean white background, a single saturated coral-red accent used for large brush splashes and one big geometric shape behind it, black ink linework, strong diagonal composition, flat graphic look with fine paper grain, crisp soft studio light, confident minimal mood"
+ },
+ {
+  "id": "petal-dissolve",
+  "title": {
+   "fr": "Dissolution en pétales",
+   "en": "Petal dissolve"
+  },
+  "ratio": "3:4",
+  "template": "surreal portrait of {subject} whose lower body breaks apart into hundreds of drifting pink cherry petals that scatter across the frame, soft misty dawn sky in peach and pale blue, delicate wind-blown motion, sharp face and clothing at the top fading to petals at the bottom, soft golden backlight, centered vertical composition, serene dreamlike mood"
  }
 ]

@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Exemples de prompts (inspiration locale, jamais publiés)
+examples/
